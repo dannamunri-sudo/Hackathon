@@ -248,7 +248,6 @@
               <div class="form-group"><label>Ubicación</label>
                 <select id="hist-filter-ub" class="input">
                   <option value="">Todas</option>
-                  <option>608</option><option>609</option><option>Taller Redes</option><option>Centro Acopio</option>
                 </select>
               </div>
               <div class="form-group"><label>&nbsp;</label><button id="hist-btn-limpiar" class="btn btn-ghost"><i class="bi bi-x-lg"></i> Limpiar</button></div>
@@ -374,9 +373,12 @@
           </div>
           <!-- ID de dispositivo: manual, identifica la instancia en el sistema institucional -->
           <div class="form-group">
-            <label>ID de dispositivo <span class="text-sm text-muted">(institucional)</span></label>
-            <input id="inv-id-dispositivo" class="input" type="text" placeholder="Ej: SENA-608-001"/>
-            <span class="input-hint">Código interno de la institución. Opcional.</span>
+            <label>Id. de dispositivo <span class="text-sm text-muted">(Windows)</span></label>
+            <input id="inv-id-dispositivo" class="input" type="text"
+                   placeholder="Ej: A1B2C3D4-E5F6-7890-ABCD-EF1234567890"
+                   maxlength="36" autocomplete="off"
+                   style="font-family:monospace;letter-spacing:.03em;"/>
+            <span class="input-hint">UUID de Windows: Configuración → Sistema → Acerca de → Id. de dispositivo. Opcional.</span>
           </div>
           <div class="form-group"><label>Nombre *</label><input id="inv-nombre" class="input" type="text"/></div>
           <div class="form-group">
@@ -398,7 +400,6 @@
             <label>Ubicación *</label>
             <select id="inv-ubicacion" class="input">
               <option value="">Selecciona…</option>
-              <option>608</option><option>609</option><option>Taller Redes</option><option>Centro Acopio</option>
             </select>
           </div>
         </div>
@@ -493,20 +494,6 @@
 <script src="../static/js/usuarios.js"></script>
 
 <script>
-/* ── Error alerts wiring ── */
-function showErr(id, msg){
-  const span = document.getElementById(id);
-  if(span){ span.textContent = msg; }
-  const alert = document.getElementById(id.replace('-err','-err-alert').replace('-form-err','inv-err-alert'));
-  if(alert) alert.classList.remove('hidden');
-}
-function hideErr(id){
-  const span = document.getElementById(id);
-  if(span){ span.textContent = ''; }
-  const alert = document.getElementById(id.replace('-err','-err-alert').replace('-form-err','inv-err-alert'));
-  if(alert) alert.classList.add('hidden');
-}
-
 /* ── Dashboard loader ── */
 window.dashboardLoad = async function(){
   const res_el  = await API.get('/elementos');

@@ -8,6 +8,16 @@ let _page = 1;
 let _filtros = { q:'', categoria:'', ubicacion:'' };
 let _editId = null;
 
+/* Ubicaciones canónicas + las que ya existen en datos */
+const UBICACIONES_BASE = ['608','609','Taller Redes','Centro Acopio'];
+function _poblarUbicaciones(){
+  const sel = document.getElementById('inv-ubicacion');
+  if(!sel) return;
+  const extra = [...new Set(DEMO.elementos.map(e=>e.ubicacion))].filter(u=>!UBICACIONES_BASE.includes(u));
+  const todas = [...UBICACIONES_BASE, ...extra];
+  sel.innerHTML = '<option value="">Selecciona…</option>' + todas.map(u=>`<option>${u}</option>`).join('');
+}
+
 window.inventarioLoad = async function(){
   await renderTabla();
   poblarFiltros();
@@ -21,7 +31,7 @@ async function renderTabla(){
     const res = await API.get('/elementos');
     if(!res.ok){ toast(res.error||'Error al cargar inventario','error'); return; }
     let data = res.data;
-    if(_filtros.q){ const q=_filtros.q.toLowerCase(); data=data.filter(e=>e.nombre.toLowerCase().includes(q)||e.codigo.toLowerCase().includes(q)); }
+    if(_filtros.q){ const q=_filtros.q.toLowerCase(); data=data.filter(e=>e.nombre.toLowerCase().includes(q)||(e.id_equipo||'').toLowerCase().includes(q)); }
     if(_filtros.categoria) data = data.filter(e=>e.categoria===_filtros.categoria);
     if(_filtros.ubicacion)  data = data.filter(e=>e.ubicacion===_filtros.ubicacion);
     const pg = paginate(data, _page, PER_PAGE);
@@ -52,8 +62,8 @@ async function renderTabla(){
 }
 
 function poblarFiltros(){
-  const cats = [...new Set(DEMO.elementos.map(e=>e.categoria))];
-  const ubs  = [...new Set(DEMO.elementos.map(e=>e.ubicacion))];
+  const cats = [...new Set(DEMO.elementos.map(e=>e.categoria))].sort();
+  const ubs  = [...new Set(DEMO.elementos.map(e=>e.ubicacion))].sort();
   const sc = document.getElementById('inv-filter-cat');
   const su = document.getElementById('inv-filter-ub');
   if(sc) sc.innerHTML = '<option value="">Todas las categorías</option>'+cats.map(c=>`<option>${c}</option>`).join('');
@@ -75,6 +85,8 @@ window.invNuevo = function(){
   // Ocultar fila ID equipo al crear (aún no existe)
   const row = document.getElementById('inv-id-equipo-row');
   if(row) row.style.display = 'none';
+  // Poblar ubicaciones dinámicamente
+  _poblarUbicaciones();
   hideErr('inv-form-err');
   openModal('modal-inventario');
 };
@@ -84,6 +96,9 @@ window.invEditar = async function(id){
   const el  = DEMO.elementos.find(e=>e.id===id);
   if(!el){ toast('Elemento no encontrado','error'); return; }
   document.getElementById('inv-modal-title').textContent = 'Editar elemento';
+
+  // Poblar ubicaciones dinámicamente
+  _poblarUbicaciones();
 
   // ID de equipo: editable solo para Administrador
   const idRow   = document.getElementById('inv-id-equipo-row');
@@ -115,6 +130,9 @@ window.invEditar = async function(id){
   openModal('modal-inventario');
 };
 
+/* UUID v4 canónico: 8-4-4-4-12 hex, case-insensitive */
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 window.invGuardar = async function(){
   hideErr('inv-form-err');
   const id_serie       = getVal('inv-id-serie');
@@ -130,6 +148,9 @@ window.invGuardar = async function(){
   if(isNaN(cantidad)||cantidad<0) return showErr('inv-form-err','La cantidad no puede ser negativa.');
   if(!estado)    return showErr('inv-form-err','Selecciona un estado.');
   if(!ubicacion) return showErr('inv-form-err','La ubicación es obligatoria.');
+  /* Validar UUID solo si se ingresó algo */
+  if(id_dispositivo && !UUID_RE.test(id_dispositivo))
+    return showErr('inv-form-err','El Id. de dispositivo debe tener formato UUID de Windows (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx).');
 
   const body = { id_serie, id_dispositivo, nombre, categoria, cantidad, estado, ubicacion };
 

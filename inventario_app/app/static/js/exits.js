@@ -3,7 +3,7 @@
 (function(){
 
 window.salidasLoad = function(){
-  fillSelect('sal-elemento', DEMO.elementos.filter(e=>e.cantidad>0), 'id', e=>`${e.codigo} – ${e.nombre} (disp: ${e.cantidad})`);
+  fillSelect('sal-elemento', DEMO.elementos.filter(e=>e.cantidad>0), 'id', e=>`${e.id_equipo||e.nombre} – ${e.nombre} (disp: ${e.cantidad})`);
   document.getElementById('sal-fecha').value = new Date().toISOString().slice(0,10);
   document.getElementById('sal-stock').textContent = '';
 };

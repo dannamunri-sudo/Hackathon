@@ -3,7 +3,7 @@
 (function(){
 
 window.ingresosLoad = function(){
-  fillSelect('ing-elemento', DEMO.elementos, 'id', e=>`${e.codigo} – ${e.nombre}`);
+  fillSelect('ing-elemento', DEMO.elementos, 'id', e=>`${e.id_equipo||e.nombre} – ${e.nombre}`);
   document.getElementById('ing-fecha').value = new Date().toISOString().slice(0,10);
   document.getElementById('ing-stock-info').textContent = '';
 };
@@ -32,7 +32,7 @@ window.ingGuardar = async function(){
   toast('Ingreso registrado correctamente.','success');
   document.getElementById('ing-form').reset();
   document.getElementById('ing-fecha').value = new Date().toISOString().slice(0,10);
-  fillSelect('ing-elemento', DEMO.elementos, 'id', e=>`${e.codigo} – ${e.nombre}`);
+  fillSelect('ing-elemento', DEMO.elementos, 'id', e=>`${e.id_equipo||e.nombre} – ${e.nombre}`);
   document.getElementById('ing-stock-info').textContent = '';
   window.dashboardLoad?.();
 };

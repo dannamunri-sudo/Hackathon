@@ -4,7 +4,7 @@
 
 window.prestamosLoad = async function(){
   await renderPrestamosTabla();
-  fillSelect('pre-elemento', DEMO.elementos.filter(e=>e.estado==='Disponible'&&e.cantidad>0), 'id', e=>`${e.codigo} – ${e.nombre}`);
+  fillSelect('pre-elemento', DEMO.elementos.filter(e=>e.estado==='Disponible'&&e.cantidad>0), 'id', e=>`${e.id_equipo||e.nombre} – ${e.nombre}`);
   document.getElementById('pre-fecha-entrega').value = new Date().toISOString().slice(0,10);
 };
 
@@ -19,7 +19,7 @@ async function renderPrestamosTabla(){
   }
   tbody.innerHTML = pendientes.map(p=>`
     <tr>
-      <td>${p.codigo}</td>
+      <td>${p.id_equipo||'—'}</td>
       <td class="fw-bold">${p.elemento}</td>
       <td>${p.cantidad}</td>
       <td>${p.recibe}</td>

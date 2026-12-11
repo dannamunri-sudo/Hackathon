@@ -4,8 +4,16 @@
 
 /* ── HISTORIAL ── */
 window.historialLoad = async function(){
+  await poblarFiltrosHistorial();
   renderHistorial();
 };
+
+async function poblarFiltrosHistorial(){
+  const sel = document.getElementById('hist-filter-ub');
+  if(!sel) return;
+  const ubs = [...new Set(DEMO.elementos.map(e=>e.ubicacion))].sort();
+  sel.innerHTML = '<option value="">Todas</option>' + ubs.map(u=>`<option>${u}</option>`).join('');
+}
 
 async function renderHistorial(){
   const tbody = document.getElementById('hist-tbody');
@@ -60,8 +68,8 @@ window.repGenerar = async function(tipo){
 
   if(tipo==='existencias'){
     titulo = 'Existencias actuales';
-    thead  = '<tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Cantidad</th><th>Ubicación</th><th>Estado</th></tr>';
-    tbody_html = res_el.data.map(e=>`<tr><td>${e.codigo}</td><td>${e.nombre}</td><td>${e.categoria}</td><td>${e.cantidad}</td><td>${e.ubicacion}</td><td>${estadoBadge(e.estado)}</td></tr>`).join('');
+    thead  = '<tr><th>ID Equipo</th><th>Nombre</th><th>Categoría</th><th>Cantidad</th><th>Ubicación</th><th>Estado</th></tr>';
+    tbody_html = res_el.data.map(e=>`<tr><td>${e.id_equipo||'—'}</td><td>${e.nombre}</td><td>${e.categoria}</td><td>${e.cantidad}</td><td>${e.ubicacion}</td><td>${estadoBadge(e.estado)}</td></tr>`).join('');
   } else if(tipo==='movimientos'){
     titulo = 'Movimientos' + (ff?` desde ${ff}`:'') + (fh?` hasta ${fh}`:'');
     thead  = '<tr><th>Fecha</th><th>Tipo</th><th>Elemento</th><th>Cantidad</th><th>Responsable</th><th>Obs.</th></tr>';

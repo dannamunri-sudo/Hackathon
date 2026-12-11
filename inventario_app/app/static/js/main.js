@@ -23,14 +23,14 @@ const API_BASE  = '/api';          // raíz de la API Flask
    ─────────────────────────────────────────────────────── */
 const DEMO = {
   elementos: [
-    { id:1, id_equipo:'EQ-001', id_serie:'SN-HP2024-001',   id_dispositivo:'SENA-608-001', nombre:'Portátil HP ProBook',  categoria:'Equipo',      cantidad:8,  estado:'Disponible', ubicacion:'608' },
-    { id:2, id_equipo:'KT-001', id_serie:'',                 id_dispositivo:'SENA-RED-001', nombre:'Kit de Redes Cat6',    categoria:'Kit',         cantidad:5,  estado:'Disponible', ubicacion:'Taller Redes' },
-    { id:3, id_equipo:'HE-001', id_serie:'SN-BSH2023-001',  id_dispositivo:'SENA-609-001', nombre:'Taladro Bosch',        categoria:'Herramienta', cantidad:3,  estado:'Disponible', ubicacion:'609' },
-    { id:4, id_equipo:'MA-001', id_serie:'',                 id_dispositivo:'',             nombre:'Cable UTP (rollo)',    categoria:'Material',    cantidad:12, estado:'Disponible', ubicacion:'Centro Acopio' },
-    { id:5, id_equipo:'EQ-002', id_serie:'SN-OSC2023-001',  id_dispositivo:'SENA-608-002', nombre:'Osciloscopio Digital', categoria:'Equipo',      cantidad:2,  estado:'Prestado',   ubicacion:'608' },
-    { id:6, id_equipo:'HE-002', id_serie:'SN-RJ45-001',     id_dispositivo:'SENA-RED-002', nombre:'Crimpeadora RJ45',     categoria:'Herramienta', cantidad:0,  estado:'Agotado',    ubicacion:'Taller Redes' },
-    { id:7, id_equipo:'EQ-003', id_serie:'SN-CSC2022-001',  id_dispositivo:'SENA-RED-003', nombre:'Switch 24p Cisco',     categoria:'Equipo',      cantidad:4,  estado:'Disponible', ubicacion:'Taller Redes' },
-    { id:8, id_equipo:'MA-002', id_serie:'',                 id_dispositivo:'',             nombre:'Conector RJ45 (caja)', categoria:'Material',    cantidad:7,  estado:'Disponible', ubicacion:'Centro Acopio' },
+    { id:1, id_equipo:'EQ-001', id_serie:'SN-HP2024-001',   id_dispositivo:'4A7F3B2E-19D0-4C8A-B3E1-0A5D92F7C310', nombre:'Portátil HP ProBook',  categoria:'Equipo',      cantidad:8,  estado:'Disponible', ubicacion:'608' },
+    { id:2, id_equipo:'KT-001', id_serie:'',                 id_dispositivo:'',                                     nombre:'Kit de Redes Cat6',    categoria:'Kit',         cantidad:5,  estado:'Disponible', ubicacion:'Taller Redes' },
+    { id:3, id_equipo:'HE-001', id_serie:'SN-BSH2023-001',  id_dispositivo:'',                                     nombre:'Taladro Bosch',        categoria:'Herramienta', cantidad:3,  estado:'Disponible', ubicacion:'609' },
+    { id:4, id_equipo:'MA-001', id_serie:'',                 id_dispositivo:'',                                     nombre:'Cable UTP (rollo)',    categoria:'Material',    cantidad:12, estado:'Disponible', ubicacion:'Centro Acopio' },
+    { id:5, id_equipo:'EQ-002', id_serie:'SN-OSC2023-001',  id_dispositivo:'9C1D4E6F-3B72-4F1A-A8D0-7E2C50B8F941', nombre:'Osciloscopio Digital', categoria:'Equipo',      cantidad:2,  estado:'Prestado',   ubicacion:'608' },
+    { id:6, id_equipo:'HE-002', id_serie:'SN-RJ45-001',     id_dispositivo:'',                                     nombre:'Crimpeadora RJ45',     categoria:'Herramienta', cantidad:0,  estado:'Agotado',    ubicacion:'Taller Redes' },
+    { id:7, id_equipo:'EQ-003', id_serie:'SN-CSC2022-001',  id_dispositivo:'2E8A1F05-C743-4D9B-B6E2-3F0D71A4E852', nombre:'Switch 24p Cisco',     categoria:'Equipo',      cantidad:4,  estado:'Disponible', ubicacion:'Taller Redes' },
+    { id:8, id_equipo:'MA-002', id_serie:'',                 id_dispositivo:'',                                     nombre:'Conector RJ45 (caja)', categoria:'Material',    cantidad:7,  estado:'Disponible', ubicacion:'Centro Acopio' },
   ],
   movimientos: [
     { id:1, tipo:'Ingreso',    elemento:'Portátil HP ProBook',  cantidad:3, fecha:'2026-12-05', responsable:'Luis Pérez',     ubicacion_origen:'',              ubicacion_destino:'608',          obs:'' },
