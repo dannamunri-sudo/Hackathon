@@ -79,7 +79,11 @@
 </div>
 
 <script>
-const USERS = [
+/* ── Modo demo (mismo flag que main.js) ── */
+const DEMO_MODE = true;
+const API_BASE  = '/api';
+
+const USERS_DEMO = [
   { usuario:'admin',      pass:'admin123',   nombre:'Luis Pérez',      rol:'Administrador' },
   { usuario:'cmartinez',  pass:'inv2026',    nombre:'Carlos Martínez', rol:'Encargado Inventario' },
   { usuario:'pgomez',     pass:'acopio2026', nombre:'Pedro Gómez',     rol:'Encargado Acopio' },
@@ -114,21 +118,47 @@ document.getElementById('login-form').addEventListener('submit', async function(
   btn.disabled = true;
   txt.innerHTML = '<span class="spinner"></span> Verificando…';
 
-  await new Promise(r => setTimeout(r, 700));
-
-  const match = USERS.find(u => u.usuario === user && u.pass === pass);
-  if(!match){
-    alertMsg.textContent = 'Usuario o contraseña incorrectos.';
-    alertEl.classList.remove('hidden');
-    btn.disabled = false;
-    txt.textContent = 'Ingresar';
-    return;
+  if (DEMO_MODE) {
+    /* ── Modo demo: validación local ── */
+    await new Promise(r => setTimeout(r, 700));
+    const match = USERS_DEMO.find(u => u.usuario === user && u.pass === pass);
+    if(!match){
+      alertMsg.textContent = 'Usuario o contraseña incorrectos.';
+      alertEl.classList.remove('hidden');
+      btn.disabled = false; txt.textContent = 'Ingresar'; return;
+    }
+    sessionStorage.setItem('inv_session', JSON.stringify({
+      nombre: match.nombre, usuario: match.usuario, rol: match.rol, token: 'demo'
+    }));
+    window.location.href = 'dashboard.html';
+  } else {
+    /* ── Modo real: llama al backend ── */
+    try {
+      const res = await fetch(API_BASE + '/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario: user, pass }),
+      });
+      const data = await res.json();
+      if(!data.ok){
+        alertMsg.textContent = data.error || 'Error al iniciar sesión.';
+        alertEl.classList.remove('hidden');
+        btn.disabled = false; txt.textContent = 'Ingresar'; return;
+      }
+      /* Guarda token + datos de sesión */
+      sessionStorage.setItem('inv_session', JSON.stringify({
+        nombre:  data.usuario.nombre,
+        usuario: data.usuario.usuario,
+        rol:     data.usuario.rol,
+        token:   data.token,
+      }));
+      window.location.href = 'dashboard.html';
+    } catch(err) {
+      alertMsg.textContent = 'Error de conexión con el servidor.';
+      alertEl.classList.remove('hidden');
+      btn.disabled = false; txt.textContent = 'Ingresar';
+    }
   }
-
-  sessionStorage.setItem('inv_session', JSON.stringify({
-    nombre: match.nombre, usuario: match.usuario, rol: match.rol
-  }));
-  window.location.href = 'dashboard.html';
 });
 </script>
 </body>

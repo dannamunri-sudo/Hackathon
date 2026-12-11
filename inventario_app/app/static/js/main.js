@@ -20,27 +20,32 @@ const API_BASE  = '/api';          // raíz de la API Flask
 
 /* ───────────────────────────────────────────────────────
    DATOS DE DEMOSTRACIÓN
+   Modelo: 1 fila = 1 unidad física. Sin campo "cantidad".
+   Estado refleja la situación real del elemento.
    ─────────────────────────────────────────────────────── */
 const DEMO = {
   elementos: [
-    { id:1, id_equipo:'EQ-001', id_serie:'SN-HP2024-001',   id_dispositivo:'4A7F3B2E-19D0-4C8A-B3E1-0A5D92F7C310', nombre:'Portátil HP ProBook',  categoria:'Equipo',      cantidad:8,  estado:'Disponible', ubicacion:'608' },
-    { id:2, id_equipo:'KT-001', id_serie:'',                 id_dispositivo:'',                                     nombre:'Kit de Redes Cat6',    categoria:'Kit',         cantidad:5,  estado:'Disponible', ubicacion:'Taller Redes' },
-    { id:3, id_equipo:'HE-001', id_serie:'SN-BSH2023-001',  id_dispositivo:'',                                     nombre:'Taladro Bosch',        categoria:'Herramienta', cantidad:3,  estado:'Disponible', ubicacion:'609' },
-    { id:4, id_equipo:'MA-001', id_serie:'',                 id_dispositivo:'',                                     nombre:'Cable UTP (rollo)',    categoria:'Material',    cantidad:12, estado:'Disponible', ubicacion:'Centro Acopio' },
-    { id:5, id_equipo:'EQ-002', id_serie:'SN-OSC2023-001',  id_dispositivo:'9C1D4E6F-3B72-4F1A-A8D0-7E2C50B8F941', nombre:'Osciloscopio Digital', categoria:'Equipo',      cantidad:2,  estado:'Prestado',   ubicacion:'608' },
-    { id:6, id_equipo:'HE-002', id_serie:'SN-RJ45-001',     id_dispositivo:'',                                     nombre:'Crimpeadora RJ45',     categoria:'Herramienta', cantidad:0,  estado:'Agotado',    ubicacion:'Taller Redes' },
-    { id:7, id_equipo:'EQ-003', id_serie:'SN-CSC2022-001',  id_dispositivo:'2E8A1F05-C743-4D9B-B6E2-3F0D71A4E852', nombre:'Switch 24p Cisco',     categoria:'Equipo',      cantidad:4,  estado:'Disponible', ubicacion:'Taller Redes' },
-    { id:8, id_equipo:'MA-002', id_serie:'',                 id_dispositivo:'',                                     nombre:'Conector RJ45 (caja)', categoria:'Material',    cantidad:7,  estado:'Disponible', ubicacion:'Centro Acopio' },
+    { id:1,  id_equipo:'EQ-001', id_serie:'SN-HP2024-001', id_dispositivo:'4A7F3B2E-19D0-4C8A-B3E1-0A5D92F7C310', nombre:'Portátil HP ProBook',  categoria:'Equipo',      estado:'Disponible',    ubicacion:'608' },
+    { id:2,  id_equipo:'EQ-002', id_serie:'SN-HP2024-002', id_dispositivo:'9C1D4E6F-3B72-4F1A-A8D0-7E2C50B8F941', nombre:'Portátil HP ProBook',  categoria:'Equipo',      estado:'Prestado',      ubicacion:'608' },
+    { id:3,  id_equipo:'EQ-003', id_serie:'SN-OSC2023-001',id_dispositivo:'',                                     nombre:'Osciloscopio Digital', categoria:'Equipo',      estado:'Disponible',    ubicacion:'608' },
+    { id:4,  id_equipo:'EQ-004', id_serie:'SN-CSC2022-001',id_dispositivo:'',                                     nombre:'Switch 24p Cisco',     categoria:'Equipo',      estado:'Mantenimiento', ubicacion:'Taller Redes' },
+    { id:5,  id_equipo:'HE-001', id_serie:'SN-BSH2023-001',id_dispositivo:'',                                     nombre:'Taladro Bosch',        categoria:'Herramienta', estado:'Disponible',    ubicacion:'609' },
+    { id:6,  id_equipo:'HE-002', id_serie:'',              id_dispositivo:'',                                     nombre:'Crimpeadora RJ45',     categoria:'Herramienta', estado:'Disponible',    ubicacion:'Taller Redes' },
+    { id:7,  id_equipo:'KT-001', id_serie:'',              id_dispositivo:'',                                     nombre:'Kit de Redes Cat6',    categoria:'Kit',         estado:'Disponible',    ubicacion:'Taller Redes' },
+    { id:8,  id_equipo:'KT-002', id_serie:'',              id_dispositivo:'',                                     nombre:'Kit de Redes Cat6',    categoria:'Kit',         estado:'Prestado',      ubicacion:'Taller Redes' },
+    { id:9,  id_equipo:'MA-001', id_serie:'',              id_dispositivo:'',                                     nombre:'Cable UTP Cat6 (rollo)',categoria:'Material',    estado:'Disponible',    ubicacion:'Centro Acopio' },
+    { id:10, id_equipo:'CN-001', id_serie:'',              id_dispositivo:'',                                     nombre:'Conector RJ45 (caja)', categoria:'Consumible',  estado:'Disponible',    ubicacion:'Centro Acopio' },
   ],
   movimientos: [
-    { id:1, tipo:'Ingreso',    elemento:'Portátil HP ProBook',  cantidad:3, fecha:'2026-12-05', responsable:'Luis Pérez',     ubicacion_origen:'',              ubicacion_destino:'608',          obs:'' },
-    { id:2, tipo:'Salida',     elemento:'Cable UTP (rollo)',    cantidad:2, fecha:'2026-12-06', responsable:'Carlos Martínez',ubicacion_origen:'Centro Acopio', ubicacion_destino:'608',          obs:'Ficha 2847901' },
-    { id:3, tipo:'Préstamo',   elemento:'Kit de Redes Cat6',    cantidad:1, fecha:'2026-12-08', responsable:'Ana Rodríguez',  ubicacion_origen:'Taller Redes',  ubicacion_destino:'',             obs:'' },
-    { id:4, tipo:'Devolución', elemento:'Kit de Redes Cat6',    cantidad:1, fecha:'2026-12-09', responsable:'Ana Rodríguez',  ubicacion_origen:'',              ubicacion_destino:'Taller Redes', obs:'Sin novedad' },
-    { id:5, tipo:'Ingreso',    elemento:'Conector RJ45 (caja)', cantidad:5, fecha:'2026-12-10', responsable:'Luis Pérez',     ubicacion_origen:'',              ubicacion_destino:'Centro Acopio',obs:'' },
+    { id:1, tipo:'Ingreso',    elemento:'Portátil HP ProBook',   id_equipo:'EQ-001', fecha:'2026-12-05', responsable:'Luis Pérez',      ubicacion_origen:'',              ubicacion_destino:'608',           obs:'' },
+    { id:2, tipo:'Ingreso',    elemento:'Portátil HP ProBook',   id_equipo:'EQ-002', fecha:'2026-12-05', responsable:'Luis Pérez',      ubicacion_origen:'',              ubicacion_destino:'608',           obs:'' },
+    { id:3, tipo:'Salida',     elemento:'Cable UTP Cat6 (rollo)',id_equipo:'MA-001', fecha:'2026-12-06', responsable:'Carlos Martínez', ubicacion_origen:'Centro Acopio', ubicacion_destino:'608',           obs:'Ficha 2847901' },
+    { id:4, tipo:'Préstamo',   elemento:'Kit de Redes Cat6',     id_equipo:'KT-002', fecha:'2026-12-08', responsable:'Ana Rodríguez',   ubicacion_origen:'Taller Redes',  ubicacion_destino:'',              obs:'' },
+    { id:5, tipo:'Ingreso',    elemento:'Conector RJ45 (caja)',  id_equipo:'CN-001', fecha:'2026-12-10', responsable:'Luis Pérez',      ubicacion_origen:'',              ubicacion_destino:'Centro Acopio', obs:'' },
   ],
   prestamos: [
-    { id:1, elemento:'Osciloscopio Digital', id_equipo:'EQ-002', id_serie:'SN-OSC2023-001', id_dispositivo:'SENA-608-002', cantidad:1, recibe:'Ana Rodríguez', entrega:'Luis Pérez', autoriza:'Carlos Martínez', fecha_entrega:'2026-12-08', fecha_devolucion:'2026-12-15', estado:'Pendiente', obs:'' },
+    { id:1, elemento:'Kit de Redes Cat6',   id_equipo:'KT-002', id_serie:'',              id_dispositivo:'',                                     recibe:'Ana Rodríguez',  entrega:'Luis Pérez',      autoriza:'Carlos Martínez', fecha_entrega:'2026-12-08', fecha_devolucion:'2026-12-15', estado:'Pendiente', obs:'' },
+    { id:2, elemento:'Portátil HP ProBook', id_equipo:'EQ-002', id_serie:'SN-HP2024-002', id_dispositivo:'9C1D4E6F-3B72-4F1A-A8D0-7E2C50B8F941', recibe:'Pedro Gómez',    entrega:'Carlos Martínez', autoriza:'Luis Pérez',       fecha_entrega:'2026-12-09', fecha_devolucion:'2026-12-16', estado:'Pendiente', obs:'' },
   ],
   usuarios: [
     { id:1, nombre:'Luis Pérez',      usuario:'lperez',     rol:'Administrador',       activo:true },
@@ -48,43 +53,61 @@ const DEMO = {
     { id:3, nombre:'Ana Rodríguez',   usuario:'arodriguez', rol:'Instructor',           activo:true },
     { id:4, nombre:'Pedro Gómez',     usuario:'pgomez',     rol:'Encargado Acopio',     activo:true },
   ],
-  nextId: { el:9, mov:6, pre:2, usr:5 },
+  nextId: { el:11, mov:6, pre:3, usr:5 },
 };
 
 /* ───────────────────────────────────────────────────────
    API LAYER  –  usa fetch() real si DEMO_MODE = false
+   El token JWT se guarda en sessionStorage y se envía
+   en cada petición como:  Authorization: Bearer <token>
    ─────────────────────────────────────────────────────── */
 const API = {
+  _token() {
+    try { return JSON.parse(sessionStorage.getItem('inv_session'))?.token || ''; }
+    catch { return ''; }
+  },
+  _headers() {
+    return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${this._token()}` };
+  },
   async get(endpoint) {
     if (DEMO_MODE) return Promise.resolve(demoGet(endpoint));
-    const r = await fetch(API_BASE + endpoint, { credentials:'include' });
+    const r = await fetch(API_BASE + endpoint, { headers: this._headers() });
+    if (r.status === 401) { sessionStorage.removeItem('inv_session'); window.location.href = 'login.html'; }
     if (!r.ok) throw new Error(await r.text());
     return r.json();
   },
   async post(endpoint, body) {
     if (DEMO_MODE) return Promise.resolve(demoPost(endpoint, body));
     const r = await fetch(API_BASE + endpoint, {
-      method:'POST', credentials:'include',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify(body),
+      method: 'POST', headers: this._headers(), body: JSON.stringify(body),
     });
+    if (r.status === 401) { sessionStorage.removeItem('inv_session'); window.location.href = 'login.html'; }
     if (!r.ok) throw new Error(await r.text());
     return r.json();
   },
   async put(endpoint, body) {
     if (DEMO_MODE) return Promise.resolve(demoPut(endpoint, body));
     const r = await fetch(API_BASE + endpoint, {
-      method:'PUT', credentials:'include',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify(body),
+      method: 'PUT', headers: this._headers(), body: JSON.stringify(body),
     });
+    if (r.status === 401) { sessionStorage.removeItem('inv_session'); window.location.href = 'login.html'; }
     if (!r.ok) throw new Error(await r.text());
     return r.json();
   },
   async del(endpoint) {
     if (DEMO_MODE) return Promise.resolve(demoDelete(endpoint));
-    const r = await fetch(API_BASE + endpoint, { method:'DELETE', credentials:'include' });
+    const r = await fetch(API_BASE + endpoint, { method: 'DELETE', headers: this._headers() });
+    if (r.status === 401) { sessionStorage.removeItem('inv_session'); window.location.href = 'login.html'; }
     if (!r.ok) throw new Error(await r.text());
+    return r.json();
+  },
+  /* Login real contra el backend */
+  async login(usuario, pass_) {
+    const r = await fetch(API_BASE + '/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ usuario, pass: pass_ }),
+    });
     return r.json();
   },
 };
@@ -115,64 +138,69 @@ function demoGet(ep) {
 }
 function demoPost(ep, body) {
   if (ep === '/elementos') {
-    // ID de equipo generado automático por categoría
-    const id_equipo = generarIdEquipo(body.categoria);
-    const nuevo = { id: DEMO.nextId.el++, id_equipo, ...body };
+    const id_equipo = body.id_equipo || generarIdEquipo(body.categoria);
+    const nuevo = { id: DEMO.nextId.el++, id_equipo, id_serie: body.id_serie||'', id_dispositivo: body.id_dispositivo||'',
+                    nombre: body.nombre, categoria: body.categoria, estado: body.estado||'Disponible', ubicacion: body.ubicacion };
     DEMO.elementos.push(nuevo);
     return { ok:true, data: nuevo };
   }
   if (ep === '/ingresos') {
-    const el = DEMO.elementos.find(e => e.id === body.elemento_id);
-    if (!el) return { ok:false, error:'Elemento no encontrado.' };
-    el.cantidad += body.cantidad;
-    if (el.estado === 'Agotado' && el.cantidad > 0) el.estado = 'Disponible';
-    const mov = { id: DEMO.nextId.mov++, tipo:'Ingreso', elemento: el.nombre, cantidad: body.cantidad,
-                  fecha: body.fecha, responsable: body.responsable, ubicacion_origen:'',
-                  ubicacion_destino: el.ubicacion, obs: body.obs||'' };
+    /* Ingreso: registra una nueva unidad física */
+    const id_equipo = body.id_equipo || generarIdEquipo(body.categoria);
+    const nueva = { id: DEMO.nextId.el++, id_equipo, id_serie: body.id_serie||'', id_dispositivo: body.id_dispositivo||'',
+                    nombre: body.nombre, categoria: body.categoria, estado:'Disponible', ubicacion: body.ubicacion };
+    DEMO.elementos.push(nueva);
+    const mov = { id: DEMO.nextId.mov++, tipo:'Ingreso', elemento: nueva.nombre, id_equipo: nueva.id_equipo,
+                  fecha: body.fecha, responsable: body.responsable,
+                  ubicacion_origen:'', ubicacion_destino: nueva.ubicacion, obs: body.obs||'' };
     DEMO.movimientos.push(mov);
-    return { ok:true, data: mov };
+    return { ok:true, data: { elemento: nueva, movimiento: mov } };
   }
   if (ep === '/salidas') {
     const el = DEMO.elementos.find(e => e.id === body.elemento_id);
     if (!el) return { ok:false, error:'Elemento no encontrado.' };
-    if (el.cantidad < body.cantidad) return { ok:false, error:`Stock insuficiente. Disponible: ${el.cantidad}.` };
-    el.cantidad -= body.cantidad;
-    if (el.cantidad === 0) el.estado = 'Agotado';
-    const mov = { id: DEMO.nextId.mov++, tipo:'Salida', elemento: el.nombre, cantidad: body.cantidad,
-                  fecha: body.fecha, responsable: body.solicitante, ubicacion_origen: el.ubicacion,
-                  ubicacion_destino:'', obs: `Ficha ${body.ficha} – ${body.finalidad}` };
+    if (el.estado !== 'Disponible') return { ok:false, error:`El elemento no está disponible (estado: ${el.estado}).` };
+    el.estado = 'Dado de baja';
+    const mov = { id: DEMO.nextId.mov++, tipo:'Salida', elemento: el.nombre, id_equipo: el.id_equipo,
+                  fecha: body.fecha, responsable: body.solicitante,
+                  ubicacion_origen: el.ubicacion, ubicacion_destino:'',
+                  obs: `Ficha ${body.ficha} – ${body.finalidad}` };
     DEMO.movimientos.push(mov);
     return { ok:true, data: mov };
   }
   if (ep === '/prestamos') {
     const el = DEMO.elementos.find(e => e.id === body.elemento_id);
     if (!el) return { ok:false, error:'Elemento no encontrado.' };
-    if (el.estado !== 'Disponible' || el.cantidad < body.cantidad) return { ok:false, error:'Elemento no disponible para préstamo.' };
+    if (el.estado !== 'Disponible') return { ok:false, error:`El elemento no está disponible (estado: ${el.estado}).` };
     if (body.fecha_devolucion < body.fecha_entrega) return { ok:false, error:'La fecha de devolución no puede ser anterior a la entrega.' };
     el.estado = 'Prestado';
-    el.cantidad -= body.cantidad;
-    const pre = { id: DEMO.nextId.pre++, ...body, elemento: el.nombre, codigo: el.codigo, estado:'Pendiente' };
+    const pre = { id: DEMO.nextId.pre++, elemento: el.nombre, id_equipo: el.id_equipo,
+                  id_serie: el.id_serie, id_dispositivo: el.id_dispositivo,
+                  recibe: body.recibe, entrega: body.entrega, autoriza: body.autoriza,
+                  fecha_entrega: body.fecha_entrega, fecha_devolucion: body.fecha_devolucion,
+                  estado:'Pendiente', obs: body.obs||'' };
     DEMO.prestamos.push(pre);
-    const mov = { id: DEMO.nextId.mov++, tipo:'Préstamo', elemento: el.nombre, cantidad: body.cantidad,
-                  fecha: body.fecha_entrega, responsable: body.recibe, ubicacion_origen: el.ubicacion,
-                  ubicacion_destino:'', obs: body.obs||'' };
+    const mov = { id: DEMO.nextId.mov++, tipo:'Préstamo', elemento: el.nombre, id_equipo: el.id_equipo,
+                  fecha: body.fecha_entrega, responsable: body.recibe,
+                  ubicacion_origen: el.ubicacion, ubicacion_destino:'', obs: body.obs||'' };
     DEMO.movimientos.push(mov);
     return { ok:true, data: pre };
   }
   if (ep === '/devoluciones') {
     const pre = DEMO.prestamos.find(p => p.id === body.prestamo_id);
     if (!pre) return { ok:false, error:'Préstamo no encontrado.' };
-    const el  = DEMO.elementos.find(e => e.nombre === pre.elemento);
+    const el = DEMO.elementos.find(e => e.id_equipo === pre.id_equipo);
     pre.estado = 'Devuelto';
     pre.fecha_real = body.fecha_real;
     pre.estado_devolucion = body.estado_elemento;
-    // Solo recuperar stock si no es pérdida total
-    if (body.estado_elemento !== 'Pérdida') {
-      if (el) { el.cantidad += pre.cantidad; el.estado = body.estado_elemento === 'Dañado' ? 'Mantenimiento' : 'Disponible'; }
+    if (el) {
+      el.estado = body.estado_elemento === 'Pérdida' ? 'Dado de baja'
+                : body.estado_elemento === 'Dañado'  ? 'Mantenimiento'
+                : 'Disponible';
     }
-    const mov = { id: DEMO.nextId.mov++, tipo:'Devolución', elemento: pre.elemento, cantidad: pre.cantidad,
-                  fecha: body.fecha_real, responsable: pre.recibe, ubicacion_origen:'',
-                  ubicacion_destino: el ? el.ubicacion : '', obs: body.obs||'' };
+    const mov = { id: DEMO.nextId.mov++, tipo:'Devolución', elemento: pre.elemento, id_equipo: pre.id_equipo,
+                  fecha: body.fecha_real, responsable: pre.recibe,
+                  ubicacion_origen:'', ubicacion_destino: el ? el.ubicacion : '', obs: body.obs||'' };
     DEMO.movimientos.push(mov);
     return { ok:true, data: pre };
   }

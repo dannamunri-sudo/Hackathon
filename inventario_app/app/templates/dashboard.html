@@ -81,16 +81,16 @@
             </div>
             <div class="card-body p0 table-wrap">
               <table class="data-table">
-                <thead><tr><th>Fecha</th><th>Tipo</th><th>Elemento</th><th>Cant.</th><th>Responsable</th></tr></thead>
+                <thead><tr><th>Fecha</th><th>Tipo</th><th>Elemento</th><th>ID Equipo</th><th>Responsable</th></tr></thead>
                 <tbody id="dash-mov-tbody"></tbody>
               </table>
             </div>
           </div>
           <div class="d-flex" style="flex-direction:column;gap:16px;">
             <div class="card">
-              <div class="card-header"><span><i class="bi bi-exclamation-triangle-fill" style="color:var(--yellow)"></i> Sin stock</span></div>
+              <div class="card-header"><span><i class="bi bi-pie-chart-fill" style="color:var(--primary-mid)"></i> Por categoría</span></div>
               <div class="card-body p0">
-                <ul id="dash-stock-list" style="list-style:none;"></ul>
+                <ul id="dash-cat-list" style="list-style:none;"></ul>
               </div>
             </div>
             <div class="card">
@@ -118,7 +118,7 @@
             </div>
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>ID Equipo</th><th>ID Serie</th><th>ID Dispositivo</th><th>Nombre</th><th>Categoría</th><th>Cantidad</th><th>Ubicación</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <thead><tr><th>ID Equipo</th><th>ID Serie</th><th>ID Dispositivo</th><th>Nombre</th><th>Categoría</th><th>Ubicación</th><th>Estado</th><th>Acciones</th></tr></thead>
                 <tbody id="inv-tbody"></tbody>
               </table>
             </div>
@@ -135,18 +135,24 @@
             <div id="ing-err-alert" class="alert alert-error hidden"><i class="bi bi-x-circle-fill"></i><span id="ing-err"></span></div>
             <form id="ing-form" novalidate>
               <div class="form-grid">
-                <div class="form-group full">
-                  <label>Elemento *</label>
-                  <select id="ing-elemento" class="input"></select>
-                  <span class="input-hint" id="ing-stock-info"></span>
+                <div class="form-group"><label>Nombre *</label><input id="ing-nombre" class="input" type="text" placeholder="Ej: Portátil HP ProBook"/></div>
+                <div class="form-group">
+                  <label>Categoría *</label>
+                  <select id="ing-categoria" class="input"></select>
                 </div>
-                <div class="form-group"><label>Cantidad *</label><input id="ing-cantidad" class="input" type="number" min="1" value="1"/></div>
+                <div class="form-group">
+                  <label>Ubicación *</label>
+                  <select id="ing-ubicacion" class="input"></select>
+                </div>
                 <div class="form-group"><label>Fecha *</label><input id="ing-fecha" class="input" type="date"/></div>
+                <div class="form-group"><label>ID de serie</label><input id="ing-id-serie" class="input" type="text" placeholder="Ej: SN-HP2024-001"/><span class="input-hint">Opcional.</span></div>
+                <div class="form-group"><label>Id. de dispositivo</label><input id="ing-id-dispositivo" class="input" type="text" placeholder="UUID de Windows" style="font-family:monospace;" maxlength="36"/><span class="input-hint">Opcional. UUID de Windows.</span></div>
                 <div class="form-group"><label>Procedencia *</label><input id="ing-procedencia" class="input" type="text" placeholder="Proveedor, traslado…"/></div>
                 <div class="form-group"><label>Responsable *</label><input id="ing-responsable" class="input" type="text" placeholder="Nombre de quien recibe"/></div>
                 <div class="form-group full"><label>Observaciones</label><textarea id="ing-obs" class="input"></textarea></div>
               </div>
-              <div style="margin-top:16px;">
+              <div style="margin-top:16px;"><span class="input-hint" id="ing-stock-info"></span></div>
+              <div style="margin-top:12px;">
                 <button type="button" class="btn btn-success" onclick="ingGuardar()"><i class="bi bi-check-lg"></i> Registrar ingreso</button>
               </div>
             </form>
@@ -167,7 +173,6 @@
                   <select id="sal-elemento" class="input"></select>
                   <span class="input-hint" id="sal-stock"></span>
                 </div>
-                <div class="form-group"><label>Cantidad *</label><input id="sal-cantidad" class="input" type="number" min="1" value="1"/></div>
                 <div class="form-group"><label>N° Ficha *</label><input id="sal-ficha" class="input" type="text" placeholder="Ej: 2847901"/></div>
                 <div class="form-group full"><label>Finalidad *</label><input id="sal-finalidad" class="input" type="text" placeholder="Actividad de formación…"/></div>
                 <div class="form-group"><label>Solicitante *</label><input id="sal-solicitante" class="input" type="text"/></div>
@@ -190,7 +195,7 @@
           <div class="card-header"><span>Préstamos pendientes de devolución</span></div>
           <div class="card-body p0 table-wrap">
             <table class="data-table">
-              <thead><tr><th>Código</th><th>Elemento</th><th>Cant.</th><th>Recibe</th><th>Entrega</th><th>F. Entrega</th><th>F. Devolución</th><th>Estado</th></tr></thead>
+              <thead><tr><th>ID Equipo</th><th>Elemento</th><th>Recibe</th><th>Entrega</th><th>F. Entrega</th><th>F. Devolución</th><th>Estado</th></tr></thead>
               <tbody id="pre-tbody"></tbody>
             </table>
           </div>
@@ -202,7 +207,6 @@
             <form id="pre-form" novalidate>
               <div class="form-grid">
                 <div class="form-group full"><label>Elemento *</label><select id="pre-elemento" class="input"></select></div>
-                <div class="form-group"><label>Cantidad *</label><input id="pre-cantidad" class="input" type="number" min="1" value="1"/></div>
                 <div class="form-group"><label>Persona que recibe *</label><input id="pre-recibe" class="input" type="text"/></div>
                 <div class="form-group"><label>Persona que entrega *</label><input id="pre-entrega" class="input" type="text"/></div>
                 <div class="form-group"><label>Autoriza *</label><input id="pre-autoriza" class="input" type="text"/></div>
@@ -225,7 +229,7 @@
           <div class="card-header"><span>Selecciona un préstamo para registrar su devolución</span></div>
           <div class="card-body p0 table-wrap">
             <table class="data-table">
-              <thead><tr><th>Elemento</th><th>Recibe</th><th>Cantidad</th><th>F. Devolución prevista</th><th>Acción</th></tr></thead>
+              <thead><tr><th>Elemento</th><th>ID Equipo</th><th>Recibe</th><th>F. Devolución prevista</th><th>Acción</th></tr></thead>
               <tbody id="dev-pendientes-tbody"></tbody>
             </table>
           </div>
@@ -254,7 +258,7 @@
             </div>
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>Fecha</th><th>Tipo</th><th>Elemento</th><th>Cant.</th><th>Responsable</th><th>Ubicación</th><th>Obs.</th></tr></thead>
+                <thead><tr><th>Fecha</th><th>Tipo</th><th>Elemento</th><th>ID Equipo</th><th>Responsable</th><th>Ubicación</th><th>Obs.</th></tr></thead>
                 <tbody id="hist-tbody"></tbody>
               </table>
             </div>
@@ -365,11 +369,11 @@
                    style="background:var(--primary-l);color:var(--primary);font-weight:700;"/>
             <span class="input-hint">El Administrador puede corregirlo. Los demás roles solo pueden verlo.</span>
           </div>
-          <!-- ID de serie: manual, identifica la unidad física del fabricante -->
+          <!-- ID de serie: opcional -->
           <div class="form-group">
             <label>ID de serie <span class="text-sm text-muted">(fabricante)</span></label>
             <input id="inv-id-serie" class="input" type="text" placeholder="Ej: SN-HP2024-001"/>
-            <span class="input-hint">Número de serie del fabricante. Opcional para materiales.</span>
+            <span class="input-hint">Número de serie del fabricante. Opcional.</span>
           </div>
           <!-- ID de dispositivo: manual, identifica la instancia en el sistema institucional -->
           <div class="form-group">
@@ -388,12 +392,11 @@
               <option>Equipo</option><option>Herramienta</option><option>Kit</option><option>Material</option><option>Consumible</option>
             </select>
           </div>
-          <div class="form-group"><label>Cantidad *</label><input id="inv-cantidad" class="input" type="number" min="0" value="0"/></div>
           <div class="form-group">
             <label>Estado *</label>
             <select id="inv-estado" class="input">
               <option value="">Selecciona…</option>
-              <option>Disponible</option><option>Prestado</option><option>Mantenimiento</option><option>Agotado</option>
+              <option>Disponible</option><option>Prestado</option><option>Mantenimiento</option><option>Dado de baja</option>
             </select>
           </div>
           <div class="form-group">
@@ -425,7 +428,7 @@
         <div>
           <div><strong>Elemento:</strong> <span id="dev-info-elemento">—</span></div>
           <div><strong>Recibido por:</strong> <span id="dev-info-recibe">—</span></div>
-          <div><strong>Cantidad:</strong> <span id="dev-info-cantidad">—</span></div>
+          <div><strong>ID Equipo:</strong> <span id="dev-info-cantidad">—</span></div>
         </div>
       </div>
       <div class="alert alert-error hidden mb-16" id="dev-err-alert"><i class="bi bi-x-circle-fill"></i><span id="dev-err"></span></div>
@@ -499,40 +502,66 @@ window.dashboardLoad = async function(){
   const res_el  = await API.get('/elementos');
   const res_pre = await API.get('/prestamos');
   const res_mov = await API.get('/movimientos');
-  const els = res_el.data   || [];
-  const pre = res_pre.data  || [];
-  const mov = res_mov.data  || [];
+  const els = res_el.data  || [];
+  const pre = res_pre.data || [];
+  const mov = res_mov.data || [];
 
-  const total      = els.reduce((s,e)=>s+e.cantidad, 0);
-  const disponible = els.filter(e=>e.estado==='Disponible').reduce((s,e)=>s+e.cantidad,0);
-  const prestados  = pre.filter(p=>p.estado==='Pendiente').length;
+  /* ── Conteos por estado (1 fila = 1 unidad) ── */
+  const total      = els.length;
+  const disponible = els.filter(e=>e.estado==='Disponible').length;
+  const prestados  = els.filter(e=>e.estado==='Prestado').length;
   const mant       = els.filter(e=>e.estado==='Mantenimiento').length;
   const pendientes = pre.filter(p=>p.estado==='Pendiente').length;
 
   document.getElementById('dash-stats').innerHTML = `
-    <div class="stat-card"><div class="stat-icon" style="background:var(--primary-l);"><i class="bi bi-box-seam" style="color:var(--primary);font-size:22px;"></i></div><div><div class="stat-label">Total elementos</div><div class="stat-value">${total}</div></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:var(--primary-l);"><i class="bi bi-box-seam" style="color:var(--primary);font-size:22px;"></i></div><div><div class="stat-label">Total unidades</div><div class="stat-value">${total}</div></div></div>
     <div class="stat-card"><div class="stat-icon" style="background:var(--green-bg);"><i class="bi bi-check-circle-fill" style="color:var(--green);font-size:22px;"></i></div><div><div class="stat-label">Disponibles</div><div class="stat-value">${disponible}</div></div></div>
     <div class="stat-card"><div class="stat-icon" style="background:var(--yellow-bg);"><i class="bi bi-hand-index-thumb-fill" style="color:var(--yellow);font-size:22px;"></i></div><div><div class="stat-label">Prestados</div><div class="stat-value">${prestados}</div></div></div>
     <div class="stat-card"><div class="stat-icon" style="background:var(--red-bg);"><i class="bi bi-tools" style="color:var(--red);font-size:22px;"></i></div><div><div class="stat-label">Mantenimiento</div><div class="stat-value">${mant}</div></div></div>
     <div class="stat-card"><div class="stat-icon" style="background:#e8f4ff;"><i class="bi bi-clock-history" style="color:var(--accent);font-size:22px;"></i></div><div><div class="stat-label">Devoluciones pend.</div><div class="stat-value">${pendientes}</div></div></div>
   `;
 
-  // Movimientos recientes
-  const recientes = [...mov].reverse().slice(0,5);
+  /* ── Movimientos recientes ── */
   const tipos = { Ingreso:'badge-green', Salida:'badge-yellow', 'Préstamo':'badge-blue', 'Devolución':'badge-purple' };
+  const recientes = [...mov].reverse().slice(0,5);
   document.getElementById('dash-mov-tbody').innerHTML = recientes.length
-    ? recientes.map(m=>`<tr><td>${fmtDate(m.fecha)}</td><td><span class="badge ${tipos[m.tipo]||'badge-gray'}">${m.tipo}</span></td><td>${m.elemento}</td><td>${m.cantidad}</td><td>${m.responsable}</td></tr>`).join('')
+    ? recientes.map(m=>`<tr>
+        <td>${fmtDate(m.fecha)}</td>
+        <td><span class="badge ${tipos[m.tipo]||'badge-gray'}">${m.tipo}</span></td>
+        <td>${m.elemento}</td>
+        <td><span class="badge badge-purple" style="font-size:11px;">${m.id_equipo||'—'}</span></td>
+        <td>${m.responsable}</td>
+      </tr>`).join('')
     : '<tr><td colspan="5" class="table-empty">Sin movimientos recientes.</td></tr>';
 
-  // Sin stock
-  const sinStock = els.filter(e=>e.cantidad===0||e.estado==='Agotado');
-  document.getElementById('dash-stock-list').innerHTML = sinStock.length
-    ? sinStock.map(e=>`<li style="padding:8px 16px;border-bottom:1px solid var(--gray-border);font-size:13px;display:flex;justify-content:space-between;align-items:center;"><span>${e.nombre}</span><span class="badge badge-red">Agotado</span></li>`).join('')
-    : '<li style="padding:12px 16px;font-size:13px;color:var(--gray-muted);">Sin elementos agotados ✓</li>';
+  /* ── Resumen por categoría ── */
+  const cats = [...new Set(els.map(e=>e.categoria))].sort();
+  const catIconos = { Equipo:'bi-cpu-fill', Herramienta:'bi-tools', Kit:'bi-box2-fill', Material:'bi-box-fill', Consumible:'bi-bag-fill' };
+  document.getElementById('dash-cat-list').innerHTML = cats.map(cat=>{
+    const grupo  = els.filter(e=>e.categoria===cat);
+    const disp   = grupo.filter(e=>e.estado==='Disponible').length;
+    const prest  = grupo.filter(e=>e.estado==='Prestado').length;
+    const mantG  = grupo.filter(e=>e.estado==='Mantenimiento').length;
+    const otrosG = grupo.length - disp - prest - mantG;
+    return `<li style="padding:9px 16px;border-bottom:1px solid var(--gray-border);display:flex;align-items:center;gap:10px;font-size:13px;">
+      <i class="bi ${catIconos[cat]||'bi-tag-fill'}" style="color:var(--primary-mid);font-size:16px;min-width:18px;"></i>
+      <span style="font-weight:600;flex:1;">${cat}</span>
+      <span style="font-size:12px;color:var(--gray-muted);">${grupo.length} uds.</span>
+      <span class="badge badge-green" title="Disponibles">${disp}</span>
+      ${prest  ? `<span class="badge badge-blue"   title="Prestados">${prest}</span>`   : ''}
+      ${mantG  ? `<span class="badge badge-yellow" title="Mantenimiento">${mantG}</span>` : ''}
+      ${otrosG ? `<span class="badge badge-gray"   title="Otros">${otrosG}</span>`      : ''}
+    </li>`;
+  }).join('') || '<li style="padding:12px 16px;font-size:13px;color:var(--gray-muted);">Sin elementos.</li>';
 
+  /* ── Préstamos pendientes ── */
   const pendList = pre.filter(p=>p.estado==='Pendiente');
   document.getElementById('dash-pre-list').innerHTML = pendList.length
-    ? pendList.map(p=>`<li style="padding:8px 16px;border-bottom:1px solid var(--gray-border);font-size:13px;"><span style="font-weight:600;color:var(--primary-d);">${p.elemento}</span><br/><span class="text-muted" style="font-size:11px;">${p.recibe} · vence ${fmtDate(p.fecha_devolucion)}</span></li>`).join('')
+    ? pendList.map(p=>`<li style="padding:8px 16px;border-bottom:1px solid var(--gray-border);font-size:13px;">
+        <span style="font-weight:600;color:var(--primary-d);">${p.elemento}</span>
+        <span class="badge badge-purple" style="font-size:11px;margin-left:6px;">${p.id_equipo}</span><br/>
+        <span class="text-muted" style="font-size:11px;">${p.recibe} · vence ${fmtDate(p.fecha_devolucion)}</span>
+      </li>`).join('')
     : '<li style="padding:12px 16px;font-size:13px;color:var(--gray-muted);">Sin préstamos pendientes ✓</li>';
 };
 

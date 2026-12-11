@@ -35,7 +35,7 @@ async function renderHistorial(){
       <td>${fmtDate(m.fecha)}</td>
       <td><span class="badge ${tipos[m.tipo]||'badge-gray'}">${m.tipo}</span></td>
       <td class="fw-bold">${m.elemento}</td>
-      <td>${m.cantidad}</td>
+      <td><span class="badge badge-purple" style="font-size:11px;">${m.id_equipo||'—'}</span></td>
       <td>${m.responsable}</td>
       <td>${m.ubicacion_origen||'—'} → ${m.ubicacion_destino||'—'}</td>
       <td class="text-muted text-sm">${m.obs||'—'}</td>
@@ -68,26 +68,26 @@ window.repGenerar = async function(tipo){
 
   if(tipo==='existencias'){
     titulo = 'Existencias actuales';
-    thead  = '<tr><th>ID Equipo</th><th>Nombre</th><th>Categoría</th><th>Cantidad</th><th>Ubicación</th><th>Estado</th></tr>';
-    tbody_html = res_el.data.map(e=>`<tr><td>${e.id_equipo||'—'}</td><td>${e.nombre}</td><td>${e.categoria}</td><td>${e.cantidad}</td><td>${e.ubicacion}</td><td>${estadoBadge(e.estado)}</td></tr>`).join('');
+    thead  = '<tr><th>ID Equipo</th><th>ID Serie</th><th>Nombre</th><th>Categoría</th><th>Ubicación</th><th>Estado</th></tr>';
+    tbody_html = res_el.data.map(e=>`<tr><td>${e.id_equipo||'—'}</td><td>${e.id_serie||'—'}</td><td>${e.nombre}</td><td>${e.categoria}</td><td>${e.ubicacion}</td><td>${estadoBadge(e.estado)}</td></tr>`).join('');
   } else if(tipo==='movimientos'){
     titulo = 'Movimientos' + (ff?` desde ${ff}`:'') + (fh?` hasta ${fh}`:'');
-    thead  = '<tr><th>Fecha</th><th>Tipo</th><th>Elemento</th><th>Cantidad</th><th>Responsable</th><th>Obs.</th></tr>';
+    thead  = '<tr><th>Fecha</th><th>Tipo</th><th>Elemento</th><th>ID Equipo</th><th>Responsable</th><th>Obs.</th></tr>';
     let mvs = res_mov.data;
     if(ff) mvs = mvs.filter(m=>m.fecha>=ff);
     if(fh) mvs = mvs.filter(m=>m.fecha<=fh);
-    tbody_html = mvs.map(m=>`<tr><td>${fmtDate(m.fecha)}</td><td>${m.tipo}</td><td>${m.elemento}</td><td>${m.cantidad}</td><td>${m.responsable}</td><td>${m.obs||'—'}</td></tr>`).join('');
+    tbody_html = mvs.map(m=>`<tr><td>${fmtDate(m.fecha)}</td><td>${m.tipo}</td><td>${m.elemento}</td><td>${m.id_equipo||'—'}</td><td>${m.responsable}</td><td>${m.obs||'—'}</td></tr>`).join('');
   } else if(tipo==='prestamos'){
     titulo = 'Estado de préstamos';
-    thead  = '<tr><th>Elemento</th><th>Recibe</th><th>F. Entrega</th><th>F. Devolución</th><th>Estado</th></tr>';
-    tbody_html = res_pre.data.map(p=>`<tr><td>${p.elemento}</td><td>${p.recibe}</td><td>${fmtDate(p.fecha_entrega)}</td><td>${fmtDate(p.fecha_devolucion)}</td><td>${estadoBadge(p.estado)}</td></tr>`).join('');
+    thead  = '<tr><th>ID Equipo</th><th>Elemento</th><th>Recibe</th><th>F. Entrega</th><th>F. Devolución</th><th>Estado</th></tr>';
+    tbody_html = res_pre.data.map(p=>`<tr><td>${p.id_equipo||'—'}</td><td>${p.elemento}</td><td>${p.recibe}</td><td>${fmtDate(p.fecha_entrega)}</td><td>${fmtDate(p.fecha_devolucion)}</td><td>${estadoBadge(p.estado)}</td></tr>`).join('');
   } else if(tipo==='consumos'){
     titulo = 'Consumos (salidas)' + (ff?` desde ${ff}`:'');
-    thead  = '<tr><th>Fecha</th><th>Elemento</th><th>Cantidad</th><th>Responsable</th><th>Obs.</th></tr>';
+    thead  = '<tr><th>Fecha</th><th>ID Equipo</th><th>Elemento</th><th>Responsable</th><th>Obs.</th></tr>';
     let mvs = res_mov.data.filter(m=>m.tipo==='Salida');
     if(ff) mvs = mvs.filter(m=>m.fecha>=ff);
     if(fh) mvs = mvs.filter(m=>m.fecha<=fh);
-    tbody_html = mvs.map(m=>`<tr><td>${fmtDate(m.fecha)}</td><td>${m.elemento}</td><td>${m.cantidad}</td><td>${m.responsable}</td><td>${m.obs||'—'}</td></tr>`).join('');
+    tbody_html = mvs.map(m=>`<tr><td>${fmtDate(m.fecha)}</td><td>${m.id_equipo||'—'}</td><td>${m.elemento}</td><td>${m.responsable}</td><td>${m.obs||'—'}</td></tr>`).join('');
   }
 
   document.getElementById('rep-titulo').textContent    = titulo;

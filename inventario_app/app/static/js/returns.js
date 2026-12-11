@@ -20,8 +20,8 @@ async function renderDevPendientes(){
   tbody.innerHTML = pend.map(p=>`
     <tr>
       <td class="fw-bold">${p.elemento}</td>
+      <td><span class="badge badge-purple" style="font-size:11px;">${p.id_equipo||'—'}</span></td>
       <td>${p.recibe}</td>
-      <td>${p.cantidad}</td>
       <td>${fmtDate(p.fecha_devolucion)}</td>
       <td><button class="btn btn-sm btn-primary" onclick="devSeleccionar(${p.id})"><i class="bi bi-arrow-return-left"></i> Registrar</button></td>
     </tr>`).join('');
@@ -32,7 +32,7 @@ window.devSeleccionar = function(id){
   if(!p) return;
   document.getElementById('dev-info-elemento').textContent = p.elemento;
   document.getElementById('dev-info-recibe').textContent   = p.recibe;
-  document.getElementById('dev-info-cantidad').textContent = p.cantidad;
+  document.getElementById('dev-info-cantidad').textContent = p.id_equipo||'—';
   document.getElementById('dev-prestamo-id').value = p.id;
   document.getElementById('dev-fecha').value = new Date().toISOString().slice(0,10);
   setVal('dev-estado','Disponible');

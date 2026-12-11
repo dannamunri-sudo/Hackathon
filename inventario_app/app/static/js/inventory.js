@@ -41,11 +41,10 @@ async function renderTabla(){
       tbody.innerHTML = pg.items.map(e=>`
         <tr>
           <td><span class="badge badge-purple">${e.id_equipo||'—'}</span></td>
-          <td class="text-sm text-muted">${e.id_serie||'<span style="color:#ccc;">—</span>'}</td>
-          <td class="text-sm text-muted">${e.id_dispositivo||'<span style="color:#ccc;">—</span>'}</td>
+          <td class="text-sm text-muted" style="font-family:monospace;">${e.id_serie||'<span style="color:#ccc;">—</span>'}</td>
+          <td class="text-sm text-muted" style="font-family:monospace;font-size:11px;">${e.id_dispositivo ? e.id_dispositivo.substring(0,13)+'…' : '<span style="color:#ccc;">—</span>'}</td>
           <td class="fw-bold">${e.nombre}</td>
           <td>${e.categoria}</td>
-          <td>${e.cantidad}</td>
           <td>${e.ubicacion}</td>
           <td>${estadoBadge(e.estado)}</td>
           <td>
@@ -123,7 +122,6 @@ window.invEditar = async function(id){
   setVal('inv-id-dispositivo', el.id_dispositivo||'');
   setVal('inv-nombre',         el.nombre);
   setVal('inv-categoria',      el.categoria);
-  setVal('inv-cantidad',       el.cantidad);
   setVal('inv-estado',         el.estado);
   setVal('inv-ubicacion',      el.ubicacion);
   hideErr('inv-form-err');
@@ -135,24 +133,22 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 window.invGuardar = async function(){
   hideErr('inv-form-err');
-  const id_serie       = getVal('inv-id-serie');
-  const id_dispositivo = getVal('inv-id-dispositivo');
+  const id_equipo      = getVal('inv-id-equipo');      /* opcional */
+  const id_serie       = getVal('inv-id-serie');       /* opcional */
+  const id_dispositivo = getVal('inv-id-dispositivo'); /* opcional */
   const nombre         = getVal('inv-nombre');
   const categoria      = getVal('inv-categoria');
-  const cantidad       = parseInt(getVal('inv-cantidad'));
   const estado         = getVal('inv-estado');
   const ubicacion      = getVal('inv-ubicacion');
 
   if(!nombre)    return showErr('inv-form-err','El nombre es obligatorio.');
   if(!categoria) return showErr('inv-form-err','Selecciona una categoría.');
-  if(isNaN(cantidad)||cantidad<0) return showErr('inv-form-err','La cantidad no puede ser negativa.');
   if(!estado)    return showErr('inv-form-err','Selecciona un estado.');
   if(!ubicacion) return showErr('inv-form-err','La ubicación es obligatoria.');
-  /* Validar UUID solo si se ingresó algo */
   if(id_dispositivo && !UUID_RE.test(id_dispositivo))
     return showErr('inv-form-err','El Id. de dispositivo debe tener formato UUID de Windows (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx).');
 
-  const body = { id_serie, id_dispositivo, nombre, categoria, cantidad, estado, ubicacion };
+  const body = { id_serie, id_dispositivo, nombre, categoria, estado, ubicacion };
 
   // Si es edición y el admin cambió el ID de equipo, incluirlo
   if(_editId && window.APP?.session?.rol === 'Administrador'){
